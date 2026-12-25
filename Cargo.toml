@@ -1,0 +1,25 @@
+[workspace]
+members = [
+    "crates/rwa-compliance-core",
+    "programs/rwa-token2022-poc",
+]
+default-members = [
+    "crates/rwa-compliance-core",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Mehmet Sahin"]
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1

@@ -1,0 +1,123 @@
+{
+  "address": "RWA7k22PoC111111111111111111111111111111111",
+  "metadata": {
+    "name": "rwa_token2022_poc",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Anchor Token-2022 smart contract PoC for regulated RWA compliance, Transfer Hook, Permanent Delegate, and atomic permissioned burn"
+  },
+  "instructions": [
+    {
+      "name": "initialize_policy",
+      "discriminator": [37, 214, 150, 88, 179, 41, 14, 198],
+      "accounts": [
+        { "name": "payer", "writable": true, "signer": true },
+        { "name": "compliance_authority", "signer": true },
+        { "name": "redemption_authority" },
+        { "name": "mint" },
+        { "name": "policy_state", "writable": true },
+        { "name": "token_program", "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": [
+        { "name": "allowed_jurisdictions_mask", "type": "u32" },
+        { "name": "enforce_default_frozen_custody", "type": "bool" },
+        { "name": "max_single_transfer_amount", "type": "u64" }
+      ]
+    },
+    {
+      "name": "update_policy",
+      "discriminator": [212, 147, 244, 118, 155, 67, 81, 13],
+      "accounts": [
+        { "name": "compliance_authority", "signer": true },
+        { "name": "policy_state", "writable": true }
+      ],
+      "args": [
+        { "name": "paused", "type": "bool" },
+        { "name": "allowed_jurisdictions_mask", "type": "u32" },
+        { "name": "max_single_transfer_amount", "type": "u64" }
+      ]
+    },
+    {
+      "name": "upsert_investor_record",
+      "discriminator": [119, 43, 201, 74, 16, 89, 232, 60],
+      "accounts": [
+        { "name": "payer", "writable": true, "signer": true },
+        { "name": "compliance_authority", "signer": true },
+        { "name": "mint" },
+        { "name": "investor_wallet" },
+        { "name": "policy_state" },
+        { "name": "investor_record", "writable": true },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": [
+        { "name": "kyc_verified", "type": "bool" },
+        { "name": "kyc_expires_at", "type": "i64" },
+        { "name": "jurisdiction_bit", "type": "u32" },
+        { "name": "sanctioned", "type": "bool" },
+        { "name": "lockup_until", "type": "i64" }
+      ]
+    },
+    {
+      "name": "initialize_extra_account_meta_list",
+      "discriminator": [92, 197, 174, 197, 41, 124, 19, 3],
+      "accounts": [
+        { "name": "payer", "writable": true, "signer": true },
+        { "name": "compliance_authority", "signer": true },
+        { "name": "mint" },
+        { "name": "policy_state" },
+        { "name": "extra_account_meta_list", "writable": true },
+        { "name": "system_program", "address": "11111111111111111111111111111111" }
+      ],
+      "args": []
+    },
+    {
+      "name": "transfer_hook",
+      "docs": ["SPL Transfer Hook Execute interface discriminator (sha256('spl-transfer-hook-interface:execute')[0..8])"],
+      "discriminator": [105, 37, 101, 197, 75, 251, 102, 26],
+      "accounts": [
+        { "name": "source_token" },
+        { "name": "mint" },
+        { "name": "destination_token" },
+        { "name": "authority" },
+        { "name": "extra_account_meta_list" },
+        { "name": "policy_state" },
+        { "name": "sender_investor_record" },
+        { "name": "receiver_investor_record" }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    },
+    {
+      "name": "redeem_permissioned",
+      "discriminator": [168, 72, 11, 209, 144, 53, 88, 192],
+      "accounts": [
+        { "name": "redemption_authority", "signer": true },
+        { "name": "mint", "writable": true },
+        { "name": "investor_token", "writable": true },
+        { "name": "policy_state" },
+        { "name": "token_program", "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" },
+        { "name": "preserve_frozen_after", "type": "bool" }
+      ]
+    },
+    {
+      "name": "clawback_frozen",
+      "discriminator": [231, 94, 18, 141, 77, 205, 39, 114],
+      "accounts": [
+        { "name": "compliance_authority", "signer": true },
+        { "name": "mint" },
+        { "name": "source_token", "writable": true },
+        { "name": "treasury_token", "writable": true },
+        { "name": "policy_state" },
+        { "name": "token_program", "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    }
+  ]
+}

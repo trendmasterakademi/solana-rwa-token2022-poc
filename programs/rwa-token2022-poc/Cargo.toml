@@ -1,0 +1,27 @@
+[package]
+name = "rwa-token2022-poc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Anchor Token-2022 smart contract PoC for regulated RWA compliance, Transfer Hook, Permanent Delegate, and atomic permissioned burn"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "rwa_token2022_poc"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = { version = "0.31.1", features = ["token_2022", "token_2022_extensions"] }
+rwa-compliance-core = { path = "../../crates/rwa-compliance-core" }
+spl-discriminator = "0.4"
+spl-tlv-account-resolution = "0.9"
+spl-transfer-hook-interface = "0.9"
